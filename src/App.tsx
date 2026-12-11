@@ -1,4 +1,3 @@
-import { MotionConfig } from "motion/react";
 import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import Fallback from "./components/Fallback";
@@ -32,9 +31,5 @@ const router = createBrowserRouter([
 ]);
 
 export default function App() {
-  return (
-    <MotionConfig reducedMotion="user">
-      <RouterProvider router={router} />
-    </MotionConfig>
-  );
+  return <RouterProvider router={router} />;
 }
