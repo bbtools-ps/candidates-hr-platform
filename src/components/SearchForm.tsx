@@ -60,7 +60,7 @@ export default function SearchForm({
         aria-label={label}
         onSubmit={(e) => e.preventDefault()}
       >
-        <div className="group relative w-full duration-200 focus-within:w-full xl:w-1/2">
+        <div className="group motion-safe:transition-[width] relative w-full focus-within:w-full motion-safe:duration-200 xl:w-1/2">
           <input
             ref={inputRef}
             aria-label={label}
