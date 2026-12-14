@@ -1,5 +1,5 @@
 import i18next from "i18next";
-import { useEffect } from "react";
+import { useEffect, useId } from "react";
 import { useTranslation } from "react-i18next";
 
 const LANGUAGES = [
@@ -9,6 +9,7 @@ const LANGUAGES = [
 
 export default function LanguageSwitcher() {
   const { i18n, t } = useTranslation();
+  const selectId = useId();
 
   useEffect(() => {
     document.documentElement.lang = i18n.language;
@@ -19,12 +20,12 @@ export default function LanguageSwitcher() {
   };
 
   return (
-    <>
-      <label htmlFor="language-switcher" className="sr-only">
-        {t("LanguageSwitch_Label")}
+    <div className="flex flex-col items-start">
+      <label htmlFor={selectId} className="sr-only">
+        {t("Language_Label")}
       </label>
       <select
-        id="language-switcher"
+        id={selectId}
         className="bg-transparent p-2 dark:text-white"
         defaultValue={i18next.resolvedLanguage}
         key={i18next.resolvedLanguage}
@@ -40,6 +41,6 @@ export default function LanguageSwitcher() {
           </option>
         ))}
       </select>
-    </>
+    </div>
   );
 }

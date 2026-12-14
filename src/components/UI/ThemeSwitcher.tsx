@@ -1,27 +1,42 @@
-import { faMoon, faSun } from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
 import { useColorScheme } from "@/hooks/useColorScheme";
 import { useTranslation } from "react-i18next";
+import { useId } from "react";
 
 export default function ThemeSwitcher() {
   const { t } = useTranslation();
-  const { colorScheme, toggleColorScheme } = useColorScheme();
-  const isDarkTheme = colorScheme === "dark";
+  const selectId = useId();
+  const { preference, setPreference } = useColorScheme();
 
   return (
-    <div className="relative flex h-8 w-8">
-      <button
-        type="button"
-        role="switch"
-        aria-checked={isDarkTheme}
-        aria-label={t(
-          isDarkTheme ? "SwitchToLightTheme_Label" : "SwitchToDarkTheme_Label"
-        )}
-        className="border-blue text-blue dark:bg-blue absolute z-10 h-full w-full rounded-full border-2 border-solid duration-100 hover:bg-slate-200 dark:text-white dark:hover:opacity-80"
-        onClick={toggleColorScheme}
+    <div className="flex flex-col items-start">
+      <label htmlFor={selectId} className="sr-only">
+        {t("Theme_Label")}
+      </label>
+      <select
+        id={selectId}
+        value={preference}
+        onChange={(event) => {
+          const nextPreference = event.target.value;
+          if (
+            nextPreference === "system" ||
+            nextPreference === "light" ||
+            nextPreference === "dark"
+          ) {
+            setPreference(nextPreference);
+          }
+        }}
+        className="bg-transparent p-2 dark:text-white"
       >
-        <FontAwesomeIcon icon={isDarkTheme ? faMoon : faSun} />
-      </button>
+        <option value="system" className="dark:bg-slate-900 dark:text-white">
+          {t("SystemTheme_Label")}
+        </option>
+        <option value="light" className="dark:bg-slate-900 dark:text-white">
+          {t("LightTheme_Label")}
+        </option>
+        <option value="dark" className="dark:bg-slate-900 dark:text-white">
+          {t("DarkTheme_Label")}
+        </option>
+      </select>
     </div>
   );
 }
