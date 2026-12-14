@@ -43,30 +43,39 @@ describe("<ThemeSwitcher/>", () => {
     vi.unstubAllGlobals();
   });
 
-  it("toggles the rendered theme and returns to the system preference", async () => {
+  it("allows light, dark, and system preferences", async () => {
     const user = userEvent.setup();
     render(<ThemeSwitcher />);
 
-    const switchButton = screen.getByRole("switch");
+    const themeSelect = screen.getByRole("combobox", { name: "Theme_Label" });
 
-    expect(switchButton).toHaveAccessibleName("SwitchToDarkTheme_Label");
-    expect(switchButton).toHaveAttribute("aria-checked", "false");
+    expect(themeSelect).toHaveValue("system");
+    expect(
+      screen.getByRole("option", { name: "SystemTheme_Label" })
+    ).toBeInTheDocument();
 
-    await user.click(switchButton);
+    await user.selectOptions(themeSelect, "dark");
 
     expect(localStorage.getItem("theme")).toBe("dark");
-    expect(switchButton).toHaveAccessibleName("SwitchToLightTheme_Label");
-    expect(switchButton).toHaveAttribute("aria-checked", "true");
+    expect(themeSelect).toHaveValue("dark");
     expect(document.documentElement).toHaveClass("dark");
     expect(
       document.head.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')
     ).toHaveProperty("content", "dark");
 
-    await user.click(switchButton);
+    await user.selectOptions(themeSelect, "light");
+
+    expect(localStorage.getItem("theme")).toBe("light");
+    expect(themeSelect).toHaveValue("light");
+    expect(document.documentElement).not.toHaveClass("dark");
+    expect(
+      document.head.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')
+    ).toHaveProperty("content", "light");
+
+    await user.selectOptions(themeSelect, "system");
 
     expect(localStorage.getItem("theme")).toBeNull();
-    expect(switchButton).toHaveAttribute("aria-checked", "false");
-    expect(document.documentElement).not.toHaveClass("dark");
+    expect(themeSelect).toHaveValue("system");
     expect(
       document.head.querySelector<HTMLMetaElement>('meta[name="color-scheme"]')
     ).toHaveProperty("content", "light dark");
@@ -81,11 +90,11 @@ describe("<ThemeSwitcher/>", () => {
       </>
     );
 
-    const switches = screen.getAllByRole("switch");
-    await user.click(switches[0]);
+    const selects = screen.getAllByRole("combobox", { name: "Theme_Label" });
+    await user.selectOptions(selects[0], "dark");
 
-    switches.forEach((switchButton) => {
-      expect(switchButton).toHaveAttribute("aria-checked", "true");
+    selects.forEach((select) => {
+      expect(select).toHaveValue("dark");
     });
   });
 });

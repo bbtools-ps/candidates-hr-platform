@@ -99,13 +99,5 @@ export function useColorScheme() {
     applyColorScheme(preference, systemColorScheme);
   }, [preference, systemColorScheme]);
 
-  const toggleColorScheme = () => {
-    const nextColorScheme: ColorScheme =
-      colorScheme === "dark" ? "light" : "dark";
-    setPreference(
-      nextColorScheme === systemColorScheme ? "system" : nextColorScheme
-    );
-  };
-
-  return { colorScheme, toggleColorScheme };
+  return { preference, systemColorScheme, colorScheme, setPreference };
 }

@@ -96,7 +96,7 @@ export default function MainMenu() {
                   {t("AddCandidate_Label")}
                 </span>
               </Link>
-              <div className="hidden items-center gap-4 lg:flex">
+              <div className="hidden items-end gap-4 lg:flex">
                 <LanguageSwitcher />
                 <ThemeSwitcher />
               </div>
@@ -114,15 +114,9 @@ export default function MainMenu() {
             title={t("Settings_Label")}
             closeSidebarLabel={t("CloseSidebar_Label")}
           >
-            <div className="mt-4 flex flex-col gap-2">
-              <div className="flex items-center gap-4">
-                <span>{t("Theme_Label")}</span>
-                <ThemeSwitcher />
-              </div>
-              <div className="flex items-center gap-4">
-                <span>{t("Language_Label")}</span>
-                <LanguageSwitcher />
-              </div>
+            <div className="mt-4 flex flex-col items-start gap-4">
+              <ThemeSwitcher />
+              <LanguageSwitcher />
             </div>
           </Sidebar.Content>
         </Sidebar>
