@@ -9,7 +9,10 @@ export default function ThemeSwitcher() {
 
   return (
     <div className="flex flex-col items-start">
-      <label htmlFor={selectId} className="sr-only">
+      <label
+        htmlFor={selectId}
+        className="mb-1 text-sm font-medium text-slate-700 dark:text-slate-200"
+      >
         {t("Theme_Label")}
       </label>
       <select
